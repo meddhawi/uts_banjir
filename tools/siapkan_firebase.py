@@ -41,7 +41,7 @@ def konfigurasi_android(dokumen, model):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("google_services", type=Path)
-    parser.add_argument("--model", default="gemini-4-hydrogen")
+    parser.add_argument("--model", default="gemini-3.5-flash-lite")
     args = parser.parse_args()
 
     tujuan = ROOT / "firebase.local.json"

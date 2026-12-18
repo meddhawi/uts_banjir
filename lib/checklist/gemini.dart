@@ -16,7 +16,7 @@ class LayananGemini {
   );
   static const _model = String.fromEnvironment(
     'GEMINI_MODEL',
-    defaultValue: 'gemini-4-hydrogen',
+    defaultValue: 'gemini-3.5-flash-lite',
   );
 
   bool get dikonfigurasi => [
@@ -50,7 +50,11 @@ class LayananGemini {
       model: _model,
       generationConfig: GenerationConfig(
         responseMimeType: 'application/json',
-        responseSchema: Schema.array(items: Schema.string()),
+        responseSchema: Schema.array(
+          items: Schema.enumString(enumValues: itemChecklist.keys.toList()),
+          minItems: 3,
+          maxItems: 3,
+        ),
       ),
     );
   }

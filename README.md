@@ -32,13 +32,15 @@ Titik, Buka Peta, cuaca, dan checklist bisa dicoba tanpa konfigurasi Firebase.
    flutter run --dart-define-from-file=firebase.local.json
    ```
 
-   Skrip memilih klien yang paketnya cocok. Tambahkan `--model ID_MODEL` pada perintah Python jika proyek menggunakan model lain. Sebagai alternatif, isi `firebase.local.json` dari `firebase.example.json`.
+   Model bawaan adalah `gemini-3.5-flash-lite`. Skrip memilih klien yang paketnya cocok. Tambahkan `--model ID_MODEL` pada perintah Python jika proyek menggunakan model lain. Sebagai alternatif, isi `firebase.local.json` dari `firebase.example.json`.
 3. Pada build debug, tekan **Minta saran Gemini** agar App Check membuat token emulator. Temukan secara lokal dengan `adb logcat -d -s DebugAppCheckProvider` lalu daftarkan token di Firebase Console → **App Check** → **Apps** → **Manage debug tokens**. Simpan token secara privat. Tekan tombol saran lagi untuk memeriksa koneksi. Build rilis memakai Play Integrity untuk aplikasi yang sudah ditandatangani.
 4. Ikuti [matriks 10 skenario uji Gemini](docs/uji-respons-gemini.md). Permintaan mengirim kategori fokus dan katalog perlengkapan. Aplikasi menampilkan tiga ID unik yang ada di katalog. Status centang disimpan di perangkat.
 
 [Firebase AI Logic](https://firebase.google.com/docs/ai-logic/get-started?api=dev) · [App Check](https://firebase.google.com/docs/ai-logic/app-check)
 
 ## Verifikasi untuk UTS
+
+[Lihat hasil uji Android dan tangkapan layar](docs/uji-android.md).
 
 ```sh
 flutter analyze
