@@ -1,6 +1,6 @@
 # Siaga Banjir
 
-Skeleton Flutter Android untuk UTS Pemrograman Bergerak. Wilayah demo yang dipakai adalah Kemayoran (`31.71.03.1001`). Dua titik pada layar evakuasi adalah **data simulasi**.
+Aplikasi Flutter Android untuk UTS Pemrograman Bergerak. Wilayah demo yang dipakai adalah Kemayoran (`31.71.03.1001`). Dua titik pada layar evakuasi adalah **data simulasi**.
 
 ## Jalankan di Android
 
@@ -17,7 +17,7 @@ Titik, Buka Peta, cuaca, dan checklist bisa dicoba tanpa konfigurasi Firebase.
 
 | Folder | Isi |
 | --- | --- |
-| `lib/titik/` | Daftar titik lokal, detail koordinat, dan tombol Buka Peta. Handler Kotlin dari Buka Lokasi mempertahankan intent `geo:`, validasi koordinat, dan fallback browser OpenStreetMap. |
+| `lib/titik/` | Daftar titik lokal, detail koordinat, dan tombol Buka Peta. `MainActivity.kt` memvalidasi koordinat, membuka intent `geo:`, lalu beralih ke OpenStreetMap di browser jika tidak ada aplikasi peta. |
 | `lib/cuaca/` | Prakiraan BMKG dari endpoint resmi per kelurahan. Tombol perbarui mengambil data terbaru. Saat pembaruan gagal, layar mempertahankan prakiraan terakhir dan menandai jika masa berlakunya lewat. |
 | `lib/data/` | SQLite untuk cache BMKG per kode wilayah dan progres checklist. |
 | `lib/checklist/` | Checklist luring dan opsi saran prioritas Gemini. |
